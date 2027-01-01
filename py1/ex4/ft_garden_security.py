@@ -2,9 +2,12 @@ class Plant:
     name: str
     _height: float
     _age: int
+    growth: float
 
-    def __init__(self, name: str, height: float, age: int) -> None:
+    def __init__(self, name: str, height: float, age: int,
+                 growth: float = 1) -> None:
         self.name = name
+        self.growth = growth
         if height < 0:
             print(f"{name}: Error, height can't be negative")
             self._height = 0.0
@@ -22,6 +25,9 @@ class Plant:
 
     def age(self) -> None:
         self._age += 1
+
+    def grow(self) -> None:
+        self._height = round(self._height + self.growth, 1)
 
     def set_height(self, height: float) -> None:
         if height >= 0:
